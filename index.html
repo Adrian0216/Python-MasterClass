@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Masterclass & Reference</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            background-color: #fafaf9;
+            color: #292524;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow: hidden; /* Main body shouldn't scroll, inner containers will */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 35vh;
+            min-height: 250px;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth transition for highlighting targets */
+        .highlight-target {
+            animation: highlightFade 2.5s ease-out forwards;
+        }
+        @keyframes highlightFade {
+            0% { background-color: #fef3c7; border-left: 4px solid #d97706; padding-left: 1rem; }
+            100% { background-color: transparent; border-left: 4px solid transparent; padding-left: 0; }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="flex h-screen w-full text-stone-800">
+
+    <nav class="w-20 lg:w-64 bg-stone-100 border-r border-stone-300 flex-shrink-0 flex flex-col h-full z-20 shadow-sm transition-all duration-300">
+        <div class="p-4 lg:p-6 border-b border-stone-200">
+            <h1 class="hidden lg:block text-2xl font-bold text-amber-700 tracking-tight">Python Masterclass</h1>
+            <h1 class="block lg:hidden text-2xl font-bold text-amber-700 text-center">Py</h1>
+            <p class="hidden lg:block text-xs text-stone-500 mt-1 uppercase tracking-wider font-semibold">From Zero to Mastery</p>
+        </div>
+        <ul class="flex flex-col flex-1 overflow-y-auto hide-scrollbar py-4 gap-1">
+            <li>
+                <button onclick="switchTab('basics')" id="btn-basics" class="nav-btn w-full text-left px-4 lg:px-6 py-3 bg-stone-200 border-l-4 border-amber-600 font-semibold transition-colors flex items-center gap-3" title="Absolute Basics">
+                    <span class="text-xl">🌱</span> <span class="hidden lg:inline">Absolute Basics</span>
+                </button>
+            </li>
+            <li>
+                <button onclick="switchTab('foundations')" id="btn-foundations" class="nav-btn w-full text-left px-4 lg:px-6 py-3 hover:bg-stone-200 border-l-4 border-transparent hover:border-amber-400 text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-3" title="Core Foundations">
+                    <span class="text-xl">🧱</span> <span class="hidden lg:inline">Core Foundations</span>
+                </button>
+            </li>
+            <li>
+                <button onclick="switchTab('mastery')" id="btn-mastery" class="nav-btn w-full text-left px-4 lg:px-6 py-3 hover:bg-stone-200 border-l-4 border-transparent hover:border-amber-400 text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-3" title="Intermediate Mastery">
+                    <span class="text-xl">🧠</span> <span class="hidden lg:inline">Intermediate Mastery</span>
+                </button>
+            </li>
+            <li>
+                <button onclick="switchTab('stdlib')" id="btn-stdlib" class="nav-btn w-full text-left px-4 lg:px-6 py-3 hover:bg-stone-200 border-l-4 border-transparent hover:border-amber-400 text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-3" title="Standard Library">
+                    <span class="text-xl">🛠️</span> <span class="hidden lg:inline">Standard Library</span>
+                </button>
+            </li>
+            <li>
+                <button onclick="switchTab('ecosystem')" id="btn-ecosystem" class="nav-btn w-full text-left px-4 lg:px-6 py-3 hover:bg-stone-200 border-l-4 border-transparent hover:border-amber-400 text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-3" title="Ecosystem">
+                    <span class="text-xl">🌍</span> <span class="hidden lg:inline">3rd Party Ecosystem</span>
+                </button>
+            </li>
+            <li>
+                <button onclick="switchTab('newdev')" id="btn-newdev" class="nav-btn w-full text-left px-4 lg:px-6 py-3 hover:bg-stone-200 border-l-4 border-transparent hover:border-amber-400 text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-3" title="New Developments">
+                    <span class="text-xl">🚀</span> <span class="hidden lg:inline">New Developments</span>
+                </button>
+            </li>
+        </ul>
+        <!-- Mobile Glossary Trigger -->
+        <div class="p-4 border-t border-stone-200 xl:hidden">
+            <button onclick="toggleMobileGlossary()" class="w-full bg-amber-600 text-white rounded-lg py-2 font-bold shadow hover:bg-amber-700 flex justify-center items-center gap-2">
+                <span>📖</span> <span class="hidden lg:inline">Open Glossary</span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-scroll-area" class="flex-1 h-full overflow-y-auto relative scroll-smooth bg-white">
+        <div class="max-w-5xl mx-auto p-6 md:p-10 lg:p-12 pb-32">
+            
+            <section id="basics" class="tab-content block animate-fade-in">
+                <header class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-stone-900 tracking-tight">The Absolute Basics</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        Welcome to Python! If you have zero programming experience, this is your starting point. We'll cover how to store data, check its type, print it to the screen, and manipulate it. These are the atomic building blocks of all software.
+                    </p>
+                </header>
+
+                <div class="space-y-10">
+                    <div id="term-variables" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Variables & Assignment</h3>
+                        <p class="text-stone-600 mb-4">Variables are named containers for storing data values. Python is dynamically typed, meaning you don't declare the type; Python figures it out when you assign a value using the equals sign (<code>=</code>).</p>
+                        <pre class="bg-stone-800 text-stone-100 p-5 rounded-xl text-sm font-mono overflow-x-auto shadow-inner"># Variable naming rules: Start with a letter or underscore, no spaces.
+# Use snake_case for readability.
+user_name = "Alice"
+user_age = 25
+account_balance = 1500.50
+is_active_member = True</pre>
+                    </div>
+
+                    <div id="term-datatypes" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Primitive Data Types & Casting</h3>
+                        <p class="text-stone-600 mb-4">Every piece of data has a specific type, which dictates what you can do with it (e.g., you can multiply Integers, but not Booleans in the same way). You can convert between types using <strong>Type Casting</strong>.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-stone-50 border border-stone-200 p-4 rounded-xl">
+                                <ul class="space-y-2 text-sm">
+                                    <li><span class="font-bold text-amber-700">Integer (int):</span> Whole numbers. <code>10</code>, <code>-5</code></li>
+                                    <li><span class="font-bold text-amber-700">Float (float):</span> Decimals. <code>3.14</code>, <code>0.001</code></li>
+                                    <li><span class="font-bold text-amber-700">String (str):</span> Text in quotes. <code>"Hello"</code></li>
+                                    <li><span class="font-bold text-amber-700">Boolean (bool):</span> <code>True</code> or <code>False</code></li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-800 text-stone-100 p-4 rounded-xl text-xs font-mono">
+                                # Type Casting (Converting types)<br>
+                                str_num = "100"<br>
+                                actual_num = int(str_num) # Now an integer<br><br>
+                                # Check type using type()<br>
+                                print(type(actual_num)) # Output: &lt;class 'int'&gt;
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="term-io" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Input, Output & F-Strings</h3>
+                        <p class="text-stone-600 mb-4">Software needs to talk to the user. <code>print()</code> outputs data to the console, and <code>input()</code> asks the user for data. The modern way to inject variables into strings is using <strong>F-Strings</strong> (formatted string literals).</p>
+                        <pre class="bg-stone-800 text-stone-100 p-5 rounded-xl text-sm font-mono overflow-x-auto shadow-inner"># Asking user for input (Always returns a String!)
+name = input("Enter your name: ")
+age_str = input("Enter your age: ")
+age = int(age_str) # Convert string to integer for math
+
+# F-Strings: Put an 'f' before the quotes, and variables in { }
+greeting = f"Hello {name}, next year you will be {age + 1}."
+print(greeting)</pre>
+                    </div>
+
+                    <div id="term-operators" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Operators</h3>
+                        <p class="text-stone-600 mb-4">Operators are special symbols that carry out arithmetic or logical computation. The value the operator operates on is called the operand.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                                <h4 class="font-semibold mb-2 text-stone-800">Arithmetic</h4>
+                                <code class="text-xs block text-stone-600">10 + 5  # 15 (Add)</code>
+                                <code class="text-xs block text-stone-600">10 - 5  # 5 (Sub)</code>
+                                <code class="text-xs block text-stone-600">10 * 2  # 20 (Mult)</code>
+                                <code class="text-xs block text-stone-600">10 / 3  # 3.333 (Float Div)</code>
+                                <code class="text-xs block text-stone-600">10 // 3 # 3 (Integer Div)</code>
+                                <code class="text-xs block text-stone-600">10 ** 2 # 100 (Power)</code>
+                                <code class="text-xs block text-stone-600">10 % 3  # 1 (Remainder)</code>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                                <h4 class="font-semibold mb-2 text-stone-800">Comparison</h4>
+                                <code class="text-xs block text-stone-600">10 == 10 # True (Equal)</code>
+                                <code class="text-xs block text-stone-600">10 != 5  # True (Not eq)</code>
+                                <code class="text-xs block text-stone-600">10 > 20  # False</code>
+                                <code class="text-xs block text-stone-600">10 <= 10 # True</code>
+                                <p class="text-xs text-stone-400 mt-2">Returns a Boolean.</p>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                                <h4 class="font-semibold mb-2 text-stone-800">Logical</h4>
+                                <code class="text-xs block text-stone-600">True and False # False</code>
+                                <code class="text-xs block text-stone-600">True or False  # True</code>
+                                <code class="text-xs block text-stone-600">not True       # False</code>
+                                <p class="text-xs text-stone-400 mt-2">Chain conditions together.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="foundations" class="tab-content hidden animate-fade-in">
+                <header class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-stone-900 tracking-tight">Core Foundations</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        To build actual applications, you need logic to make decisions, loops to repeat tasks, and structures to hold collections of data. Python handles this elegantly with minimal syntax and mandatory indentation.
+                    </p>
+                </header>
+
+                <div class="space-y-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div id="term-controlflow" class="rounded-xl transition-all duration-300">
+                            <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Control Flow (If/Else)</h3>
+                            <p class="text-stone-600 mb-4 text-sm">Directing the path your program takes based on conditions. Python uses indentation (spaces) to define blocks of code.</p>
+                            <pre class="bg-stone-800 text-stone-100 p-4 rounded-xl text-xs font-mono shadow-inner">weather = "raining"
+has_umbrella = True
+
+if weather == "raining" and has_umbrella:
+    print("You can go outside.")
+elif weather == "raining" and not has_umbrella:
+    print("Stay inside!")
+else:
+    print("Enjoy the clear day!")</pre>
+                        </div>
+
+                        <div id="term-loops" class="rounded-xl transition-all duration-300">
+                            <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Loops (For & While)</h3>
+                            <p class="text-stone-600 mb-4 text-sm">Automating repetitive tasks. <code>for</code> loops iterate over a known sequence, <code>while</code> loops run until a condition becomes false.</p>
+                            <pre class="bg-stone-800 text-stone-100 p-4 rounded-xl text-xs font-mono shadow-inner"># For loop over a range (0, 1, 2)
+for i in range(3):
+    print(f"Iteration {i}")
+
+# While loop
+count = 5
+while count > 0:
+    print(count)
+    count -= 1 # Crucial: prevent infinite loops!</pre>
+                        </div>
+                    </div>
+
+                    <div id="term-functions" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Functions & Scope</h3>
+                        <p class="text-stone-600 mb-4">Functions are reusable blocks of code. They take inputs (Arguments), perform operations, and give back outputs (Return values). Variables created inside a function cannot be accessed outside it (Local Scope).</p>
+                        <pre class="bg-stone-800 text-stone-100 p-5 rounded-xl text-sm font-mono overflow-x-auto shadow-inner"># def keyword defines a function
+def calculate_total(price, tax_rate=0.05):
+    """Calculates total with tax. (This is a docstring)"""
+    tax = price * tax_rate
+    total = price + tax
+    return total # Sends the value back to the caller
+
+# Calling the function
+shirt_price = calculate_total(20.00)           # Uses default tax
+laptop_price = calculate_total(1000.00, 0.10)  # Overrides tax
+print(f"Shirt: ${shirt_price}, Laptop: ${laptop_price}")</pre>
+                    </div>
+
+                    <div id="term-datastructures" class="rounded-xl transition-all duration-300 border border-stone-200 bg-white p-6 md:p-8 shadow-sm">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Built-in Data Structures</h3>
+                        <p class="text-stone-600 mb-6">How Python groups variables together. Choosing the right structure is vital for writing efficient code.</p>
+                        
+                        <div class="chart-container mb-8">
+                            <canvas id="dataStructuresChart"></canvas>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-amber-700 text-lg mb-1">List <code>[]</code></h4>
+                                <p class="text-sm mb-3 text-stone-600">Ordered, mutable. Best for collections of similar items where order matters.</p>
+                                <code class="text-xs bg-stone-200 p-2 rounded block font-mono text-stone-800">
+                                    users = ["Alice", "Bob"]<br>
+                                    users.append("Charlie")<br>
+                                    print(users[0]) # "Alice"
+                                </code>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-amber-700 text-lg mb-1">Dictionary <code>{}</code></h4>
+                                <p class="text-sm mb-3 text-stone-600">Key-Value pairs. Best for linking data and lightning-fast lookups via keys.</p>
+                                <code class="text-xs bg-stone-200 p-2 rounded block font-mono text-stone-800">
+                                    player = {"hp": 100, "name": "Hero"}<br>
+                                    player["hp"] -= 10<br>
+                                    print(player.keys())
+                                </code>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-amber-700 text-lg mb-1">Tuple <code>()</code></h4>
+                                <p class="text-sm mb-3 text-stone-600">Ordered, <strong>immutable</strong>. Data cannot be changed after creation. Faster than lists.</p>
+                                <code class="text-xs bg-stone-200 p-2 rounded block font-mono text-stone-800">
+                                    rgb_color = (255, 128, 0)<br>
+                                    # rgb_color[0] = 0 -> ERROR!
+                                </code>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-amber-700 text-lg mb-1">Set <code>{}</code></h4>
+                                <p class="text-sm mb-3 text-stone-600">Unordered, unique items only. Best for removing duplicates and math operations.</p>
+                                <code class="text-xs bg-stone-200 p-2 rounded block font-mono text-stone-800">
+                                    ids = {1, 2, 2, 3} # Becomes {1, 2, 3}<br>
+                                    print(2 in ids) # Super fast check: True
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mastery" class="tab-content hidden animate-fade-in">
+                <header class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-stone-900 tracking-tight">Intermediate Mastery</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        To move from beginner to intermediate, you must master how Python handles errors, how to read/write files, Pythonic shortcuts, and the fundamentals of Object-Oriented Programming (OOP).
+                    </p>
+                </header>
+
+                <div class="space-y-10">
+                    <div id="term-listcomp" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> List Comprehensions</h3>
+                        <p class="text-stone-600 mb-4">A uniquely "Pythonic" way to create lists based on existing lists in a single, readable line of code, replacing bulky for-loops.</p>
+                        <pre class="bg-stone-800 text-stone-100 p-5 rounded-xl text-sm font-mono overflow-x-auto shadow-inner">nums = [1, 2, 3, 4, 5]
+
+# The Old Way
+squares_old = []
+for n in nums:
+    squares_old.append(n * n)
+
+# The Pythonic Way (List Comprehension)
+# Syntax: [expression for item in iterable if condition]
+squares_new = [n * n for n in nums]
+evens_only = [n for n in nums if n % 2 == 0] # Filters conditionally!</pre>
+                    </div>
+
+                    <div id="term-exceptions" class="rounded-xl transition-all duration-300">
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2"><span class="text-amber-600">#</span> Error Handling (Try/Except)</h3>
+                        <p class="text-stone-600 mb-4">When your code crashes, it throws an Exception. Robust applications anticipate errors (like a user typing text instead of a number) and catch them gracefully using <code>try</code> and <code>except</code> blocks.</p>
+                        <pre class="bg-stone-800 text-stone-100 p-5 rounded-xl text-sm font-mono overflow-x-auto shadow-inner">try:
+    user_input = "abc"
+    number = int(user_input) # This will cause a ValueError
+    result = 10 / number
+except ValueError:
+    print("Error: Please enter a valid number.")
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero.")
+except Exception as e:
+    # Catches any other unexpected errors
+    print(f"An unexpected error occurred: {e}")
+finally:
+    # This runs no matter what (good for cleaning up resources)
+    print("Execution complete.")</pre>
+                    </div>
+
+                    <div id="term-oop" class="rounded-xl transition-all duration-300 bg-stone-800 text-stone-100 p-6 md:p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-3 text-amber-500 flex items-center gap-2">Object-Oriented Programming (OOP)</h3>
+                        <p class="text-stone-300 mb-6 text-sm">OOP is a paradigm where you bundle data (attributes) and behaviors (methods) into individual units called Objects. A <strong>Class</strong> is the blueprint; an <strong>Object</strong> is the actual instance built from that blueprint.</p>
+                        
+                        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                            <pre class="bg-stone-900 text-stone-200 p-4 rounded-lg text-xs font-mono overflow-x-auto border border-stone-700">class Dog:
+    # Class Attribute (shared by all dogs)
+    species = "Canis familiaris"
+
+    # __init__ is the Constructor method.
+    # It runs when you create a new dog.
+    # 'self' refers to the specific object being created.
+    def __init__(self, name, age):
+        self.name = name  # Instance attribute
+        self.age = age
+
+    # Instance Method
+    def bark(self):
+        return f"{self.name} says Woof!"
+    
+    def have_birthday(self):
+        self.age += 1</pre>
+                            
+                            <div class="bg-stone-900 border border-stone-700 p-4 rounded-lg flex flex-col justify-center">
+                                <h4 class="text-amber-400 font-bold mb-2">Creating Objects (Instances)</h4>
+                                <code class="text-xs text-stone-300 block mb-2">
+                                    # Instantiate the objects<br>
+                                    dog1 = Dog("Buddy", 3)<br>
+                                    dog2 = Dog("Lucy", 5)
+                                </code>
+                                <code class="text-xs text-stone-300 block mb-2">
+                                    # Access attributes<br>
+                                    print(dog1.name) # "Buddy"<br>
+                                    print(dog2.species) # "Canis familiaris"
+                                </code>
+                                <code class="text-xs text-stone-300 block">
+                                    # Call methods<br>
+                                    print(dog1.bark()) # "Buddy says Woof!"<br>
+                                    dog1.have_birthday()<br>
+                                    print(dog1.age) # 4
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stdlib" class="tab-content hidden animate-fade-in">
+                <header class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-stone-900 tracking-tight">The Standard Library</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        Python comes with "batteries included". The Standard Library is a massive collection of <strong>Modules</strong> built right in. You use the <code>import</code> statement to bring this pre-written code into your project.
+                    </p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    
+                    <div id="term-modules" class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                        <div class="bg-stone-100 p-4 border-b border-stone-200 flex justify-between items-center cursor-pointer" onclick="toggleCode('code-math')">
+                            <h3 class="font-bold text-lg text-stone-800">🧮 math & random</h3>
+                            <span class="text-stone-400 text-xs uppercase font-bold tracking-wider">Expand</span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <p class="text-sm text-stone-600 mb-4">Advanced math operations and random generation.</p>
+                            <div id="code-math" class="hidden">
+<pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-xs font-mono shadow-inner">import math
+import random
+
+print(math.sqrt(16)) # 4.0
+print(math.floor(3.9)) # 3
+
+# Pick a random item
+colors = ['red', 'blue', 'green']
+print(random.choice(colors))
+# Random integer between 1 and 10
+print(random.randint(1, 10))</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                        <div class="bg-stone-100 p-4 border-b border-stone-200 flex justify-between items-center cursor-pointer" onclick="toggleCode('code-os')">
+                            <h3 class="font-bold text-lg text-stone-800">📁 os & pathlib</h3>
+                            <span class="text-stone-400 text-xs uppercase font-bold tracking-wider">Expand</span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <p class="text-sm text-stone-600 mb-4">Interacting with the operating system and reading/writing files safely.</p>
+                            <div id="code-os" class="hidden">
+<pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-xs font-mono shadow-inner">import os
+from pathlib import Path
+
+# os module (older way)
+print(os.getcwd()) # Current directory
+
+# pathlib module (modern, object-oriented way)
+p = Path("data") / "config.txt"
+
+# Creating a file and writing to it
+p.write_text("setting=true")
+
+# Reading the file
+if p.exists():
+    print(p.read_text())</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                        <div class="bg-stone-100 p-4 border-b border-stone-200 flex justify-between items-center cursor-pointer" onclick="toggleCode('code-re')">
+                            <h3 class="font-bold text-lg text-stone-800">🔍 re (Regex)</h3>
+                            <span class="text-stone-400 text-xs uppercase font-bold tracking-wider">Expand</span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <p class="text-sm text-stone-600 mb-4">Regular Expressions for powerful text search and pattern matching.</p>
+                            <div id="code-re" class="hidden">
+<pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-xs font-mono shadow-inner">import re
+
+text = "Contact us at support@example.com today."
+
+# Pattern to find email addresses
+pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+
+match = re.search(pattern, text)
+if match:
+    print(f"Found email: {match.group()}")</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm flex flex-col md:col-span-2 xl:col-span-3 hover:shadow-md transition-shadow">
+                        <div class="bg-stone-100 p-4 border-b border-stone-200 flex justify-between items-center cursor-pointer" onclick="toggleCode('code-json')">
+                            <h3 class="font-bold text-lg text-stone-800">🔗 json & datetime</h3>
+                            <span class="text-stone-400 text-xs uppercase font-bold tracking-wider">Expand</span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <p class="text-sm text-stone-600 mb-4">Crucial for web APIs: managing time, and converting between Python dictionaries and JSON string formats.</p>
+                            <div id="code-json" class="hidden flex flex-col md:flex-row gap-4">
+<pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-xs font-mono shadow-inner flex-1">import json
+
+# JSON String from an API
+api_response = '{"user": "Alice", "score": 95}'
+
+# Parse JSON into Python Dictionary
+data = json.loads(api_response)
+print(data["user"]) # Alice
+
+# Convert Dictionary back to JSON string
+print(json.dumps(data, indent=2))</pre>
+<pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-xs font-mono shadow-inner flex-1">from datetime import datetime, timedelta
+
+# Get exact current time
+now = datetime.now()
+
+# Format time nicely
+print(now.strftime("%Y-%m-%d %H:%M"))
+
+# Date math (Time travel)
+future = now + timedelta(days=10, hours=5)
+print(f"Deadline: {future.date()}")</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="ecosystem" class="tab-content hidden animate-fade-in">
+                <header class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-stone-900 tracking-tight">3rd Party Ecosystem</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        Python dominates because of the community. Millions of developers write open-source packages and upload them to PyPI. To use them, you download them using <strong>PIP</strong> into a <strong>Virtual Environment</strong>.
+                    </p>
+                </header>
+
+                <div class="space-y-10">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div id="term-venv" class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                            <h3 class="font-bold text-xl text-amber-800 mb-2">1. Virtual Environments (venv)</h3>
+                            <p class="text-sm text-stone-700 mb-4">Never install packages globally on your computer. A virtual environment creates an isolated sandbox folder for your specific project so library versions don't conflict with other projects.</p>
+                            <code class="block bg-stone-800 text-stone-100 p-3 rounded font-mono text-xs">
+                                # Create a sandbox named 'myenv'<br>
+                                python -m venv myenv<br><br>
+                                # Activate it (Mac/Linux)<br>
+                                source myenv/bin/activate<br><br>
+                                # Activate it (Windows)<br>
+                                myenv\Scripts\activate
+                            </code>
+                        </div>
+                        <div id="term-pip" class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                            <h3 class="font-bold text-xl text-blue-800 mb-2">2. PIP Package Installer</h3>
+                            <p class="text-sm text-stone-700 mb-4">Once your environment is active, use PIP (Python Installer Program) to download tools from the internet.</p>
+                            <code class="block bg-stone-800 text-stone-100 p-3 rounded font-mono text-xs">
+                                # Install a popular library<br>
+                                pip install requests pandas<br><br>
+                                # Save a list of your project's tools<br>
+                                pip freeze > requirements.txt<br><br>
+                                # Install tools from a list<br>
+                                pip install -r requirements.txt
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col xl:flex-row gap-8">
+                        <div class="w-full xl:w-1/2 bg-white p-6 rounded-xl shadow-sm border border-stone-200 flex flex-col items-center justify-center">
+                            <h3 class="font-bold text-lg mb-4 self-start text-stone-800">Library Strengths Radar</h3>
+                            <div class="chart-container">
+                                <canvas id="ecosystemChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="w-full xl:w-1/2 space-y-4">
+                            <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm border-l-4 border-blue-500 hover:-translate-y-1 transition-transform cursor-default">
+                                <h4 class="font-bold text-lg flex justify-between items-center text-stone-800"><span>📊 Pandas & Numpy</span> <span class="text-xs font-bold uppercase text-blue-600 bg-blue-50 border border-blue-200 px-2 py-1 rounded">Data Science</span></h4>
+                                <p class="text-sm text-stone-600 mt-2 mb-2">The foundation of data analysis. Numpy provides C-speed numerical arrays, while Pandas offers DataFrames for complex Excel-like manipulation.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm border-l-4 border-green-500 hover:-translate-y-1 transition-transform cursor-default">
+                                <h4 class="font-bold text-lg flex justify-between items-center text-stone-800"><span>🌐 Requests</span> <span class="text-xs font-bold uppercase text-green-600 bg-green-50 border border-green-200 px-2 py-1 rounded">Web / Utilities</span></h4>
+                                <p class="text-sm text-stone-600 mt-2 mb-2">"HTTP for Humans". An intuitive API for making web requests, hitting APIs, and downloading data from the internet.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm border-l-4 border-teal-500 hover:-translate-y-1 transition-transform cursor-default">
+                                <h4 class="font-bold text-lg flex justify-between items-center text-stone-800"><span>⚡ FastAPI & Django</span> <span class="text-xs font-bold uppercase text-teal-600 bg-teal-50 border border-teal-200 px-2 py-1 rounded">Web Backends</span></h4>
+                                <p class="text-sm text-stone-600 mt-2 mb-2">Django is a massive "batteries-included" web framework. FastAPI is modern, incredibly fast, and uses Python type hints to auto-generate APIs.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm border-l-4 border-purple-500 hover:-translate-y-1 transition-transform cursor-default">
+                                <h4 class="font-bold text-lg flex justify-between items-center text-stone-800"><span>🤖 PyTorch</span> <span class="text-xs font-bold uppercase text-purple-600 bg-purple-50 border border-purple-200 px-2 py-1 rounded">AI / ML</span></h4>
+                                <p class="text-sm text-stone-600 mt-2 mb-2">The engine driving the modern AI revolution. Complex matrix math executed on GPUs to train Large Language Models and Neural Networks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="newdev" class="tab-content hidden animate-fade-in">
+                <header class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-stone-900 tracking-tight">Recent Developments</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        Python is continuously evolving. Recent updates (versions 3.10 through 3.13) have focused heavily on developer experience, performance speedups, and modern language features like typing and concurrency.
+                    </p>
+                </header>
+
+                <div class="space-y-6">
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-xl border border-stone-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-stone-100 text-stone-500 text-xs font-bold px-3 py-1 rounded-bl-lg">v3.10</div>
+                        <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-stone-800">Structural Pattern Matching</h3>
+                        <p class="text-sm text-stone-600 mb-4">Often compared to a `switch` statement in other languages, but much more powerful. It can unpack complex data structures based on their shape.</p>
+                        <pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-sm font-mono overflow-x-auto shadow-inner">def handle_api_response(response_data):
+    match response_data:
+        case {"status": 200, "data": data}:
+            return f"Success! Processing {data}"
+        case {"status": 404}:
+            return "Error: Endpoint Not Found"
+        case _: # Default wildcard
+            return "Unknown Response Structure"</pre>
+                    </div>
+
+                    <div id="term-typehints" class="bg-white p-6 md:p-8 rounded-xl border border-stone-200 shadow-sm relative overflow-hidden transition-all duration-300">
+                        <div class="absolute top-0 right-0 bg-stone-100 text-stone-500 text-xs font-bold px-3 py-1 rounded-bl-lg">v3.12+</div>
+                        <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-stone-800">Advanced Type Hinting</h3>
+                        <p class="text-sm text-stone-600 mb-4">While Python remains dynamically typed at runtime, Type Hints are now standard practice. They allow your IDE (like VS Code) to catch errors before you run code and provide excellent autocomplete.</p>
+                        <pre class="bg-stone-800 text-stone-100 p-4 rounded-lg text-sm font-mono overflow-x-auto shadow-inner"># New simpler type syntax introduced in recent versions
+# '-> None' means this function returns nothing.
+def process_users(users: list[dict[str, int | str]]) -> None:
+    for user in users:
+        # IDE knows 'user' is a dictionary with string keys 
+        # and integer/string values.
+        print(user.get("name"))</pre>
+                    </div>
+
+                    <div id="term-gil" class="bg-white p-6 md:p-8 rounded-xl border border-amber-300 shadow-sm border-l-8 bg-amber-50 relative overflow-hidden transition-all duration-300">
+                        <div class="absolute top-0 right-0 bg-amber-200 text-amber-800 text-xs font-bold px-3 py-1 rounded-bl-lg">v3.13+</div>
+                        <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-amber-900">Free-Threading (Removing the GIL)</h3>
+                        <p class="text-sm text-amber-800 leading-relaxed">
+                            Historically, Python's <strong>Global Interpreter Lock (GIL)</strong> prevented true multi-threading (running Python code on multiple CPU cores at the exact same moment). This was Python's biggest limitation for performance. Experimental builds of Python 3.13 introduce a "free-threaded" mode, paving the way for massive performance improvements in parallel processing in Python's future.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <aside id="glossary-sidebar" class="w-72 bg-stone-50 border-l border-stone-300 flex-shrink-0 h-full flex-col z-30 transform translate-x-full xl:translate-x-0 transition-transform duration-300 fixed xl:relative right-0 shadow-2xl xl:shadow-none hidden lg:flex">
+        <div class="p-4 bg-amber-600 text-white flex justify-between items-center">
+            <h2 class="font-bold text-lg flex items-center gap-2">📖 Glossary</h2>
+            <button onclick="toggleMobileGlossary()" class="xl:hidden text-white hover:text-amber-200 p-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+        <div class="p-4 border-b border-stone-200 bg-stone-100">
+            <input type="text" id="glossary-search" placeholder="Search terms..." class="w-full px-3 py-2 rounded border border-stone-300 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" onkeyup="filterGlossary()">
+        </div>
+        <div class="flex-1 overflow-y-auto hide-scrollbar p-2" id="glossary-list">
+            <!-- Glossary Items mapping to IDs -->
+            <button onclick="jumpTo('basics', 'term-variables')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Argument</span>
+                <span class="text-xs text-stone-500 truncate block">Value passed to a function.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-datatypes')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Boolean</span>
+                <span class="text-xs text-stone-500 truncate block">True or False data type.</span>
+            </button>
+            <button onclick="jumpTo('mastery', 'term-oop')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Class</span>
+                <span class="text-xs text-stone-500 truncate block">Blueprint for an object (OOP).</span>
+            </button>
+            <button onclick="jumpTo('foundations', 'term-datastructures')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Dictionary</span>
+                <span class="text-xs text-stone-500 truncate block">Key-value pair data structure.</span>
+            </button>
+            <button onclick="jumpTo('mastery', 'term-exceptions')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Exception</span>
+                <span class="text-xs text-stone-500 truncate block">An error caught via Try/Except.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-io')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">F-String</span>
+                <span class="text-xs text-stone-500 truncate block">Formatted string literal.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-datatypes')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Float</span>
+                <span class="text-xs text-stone-500 truncate block">Decimal number data type.</span>
+            </button>
+            <button onclick="jumpTo('foundations', 'term-functions')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Function</span>
+                <span class="text-xs text-stone-500 truncate block">Reusable block of code.</span>
+            </button>
+            <button onclick="jumpTo('newdev', 'term-gil')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">GIL</span>
+                <span class="text-xs text-stone-500 truncate block">Global Interpreter Lock.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-datatypes')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Integer</span>
+                <span class="text-xs text-stone-500 truncate block">Whole number data type.</span>
+            </button>
+            <button onclick="jumpTo('foundations', 'term-datastructures')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">List</span>
+                <span class="text-xs text-stone-500 truncate block">Ordered, mutable array.</span>
+            </button>
+            <button onclick="jumpTo('mastery', 'term-listcomp')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">List Comprehension</span>
+                <span class="text-xs text-stone-500 truncate block">1-line loop to create lists.</span>
+            </button>
+            <button onclick="jumpTo('foundations', 'term-loops')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Loop</span>
+                <span class="text-xs text-stone-500 truncate block">Repeating execution (for/while).</span>
+            </button>
+            <button onclick="jumpTo('mastery', 'term-oop')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Method</span>
+                <span class="text-xs text-stone-500 truncate block">A function inside a Class.</span>
+            </button>
+            <button onclick="jumpTo('stdlib', 'term-modules')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Module</span>
+                <span class="text-xs text-stone-500 truncate block">Importable Python file/library.</span>
+            </button>
+            <button onclick="jumpTo('mastery', 'term-oop')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Object</span>
+                <span class="text-xs text-stone-500 truncate block">An instance of a Class.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-operators')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Operator</span>
+                <span class="text-xs text-stone-500 truncate block">Symbols for math/logic (+, -).</span>
+            </button>
+            <button onclick="jumpTo('ecosystem', 'term-pip')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">PIP</span>
+                <span class="text-xs text-stone-500 truncate block">Python package installer.</span>
+            </button>
+            <button onclick="jumpTo('foundations', 'term-datastructures')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Set</span>
+                <span class="text-xs text-stone-500 truncate block">Unordered, unique collection.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-datatypes')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">String</span>
+                <span class="text-xs text-stone-500 truncate block">Text data inside quotes.</span>
+            </button>
+            <button onclick="jumpTo('foundations', 'term-datastructures')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Tuple</span>
+                <span class="text-xs text-stone-500 truncate block">Immutable, ordered collection.</span>
+            </button>
+            <button onclick="jumpTo('newdev', 'term-typehints')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Type Hinting</span>
+                <span class="text-xs text-stone-500 truncate block">Declaring expected data types.</span>
+            </button>
+            <button onclick="jumpTo('basics', 'term-variables')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Variable</span>
+                <span class="text-xs text-stone-500 truncate block">Named container for data.</span>
+            </button>
+            <button onclick="jumpTo('ecosystem', 'term-venv')" class="glossary-item w-full text-left p-3 hover:bg-stone-200 rounded text-sm text-stone-700 transition-colors border-b border-stone-100">
+                <span class="font-bold block text-stone-900">Virtual Env</span>
+                <span class="text-xs text-stone-500 truncate block">Isolated project sandbox.</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile glossary -->
+    <div id="glossary-overlay" onclick="toggleMobileGlossary()" class="fixed inset-0 bg-black/50 z-20 hidden transition-opacity"></div>
+
+    <script>
+        let chartsInitialized = false;
+        let dataChartInstance = null;
+        let ecosystemChartInstance = null;
+
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Show requested tab
+            const targetTab = document.getElementById(tabId);
+            if(targetTab) {
+                targetTab.classList.remove('hidden');
+                targetTab.classList.add('block');
+            }
+
+            // Update Nav Buttons styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-stone-200', 'border-amber-600', 'text-stone-900');
+                btn.classList.add('hover:bg-stone-200', 'border-transparent', 'hover:border-amber-400', 'text-stone-600');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if(activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'hover:border-amber-400', 'text-stone-600');
+                activeBtn.classList.add('bg-stone-200', 'border-amber-600', 'text-stone-900');
+            }
+
+            // Chart Initialization/Resizing
+            if (tabId === 'foundations' || tabId === 'ecosystem') {
+                if (!chartsInitialized) {
+                    // Small timeout to allow DOM to render display:block before chart calculation
+                    setTimeout(() => {
+                        initCharts();
+                        chartsInitialized = true;
+                    }, 50);
+                } else {
+                    if (dataChartInstance) dataChartInstance.resize();
+                    if (ecosystemChartInstance) ecosystemChartInstance.resize();
+                }
+            }
+        }
+
+        // Feature: Jump to Glossary Term
+        function jumpTo(tabId, elementId) {
+            // 1. Switch to the correct tab
+            switchTab(tabId);
+            
+            // 2. Close mobile glossary if open
+            if(window.innerWidth < 1280) { // xl breakpoint in Tailwind
+                const sidebar = document.getElementById('glossary-sidebar');
+                if(!sidebar.classList.contains('translate-x-full')) {
+                    toggleMobileGlossary();
+                }
+            }
+
+            // 3. Scroll to the element and apply highlight
+            setTimeout(() => {
+                const targetElement = document.getElementById(elementId);
+                if (targetElement) {
+                    // Scroll container
+                    const scrollArea = document.getElementById('main-scroll-area');
+                    
+                    // Calculate position relative to scroll container
+                    const containerRect = scrollArea.getBoundingClientRect();
+                    const targetRect = targetElement.getBoundingClientRect();
+                    const scrollPos = targetRect.top - containerRect.top + scrollArea.scrollTop - 20; // 20px padding
+
+                    scrollArea.scrollTo({
+                        top: scrollPos,
+                        behavior: 'smooth'
+                    });
+
+                    // Remove class if exists to trigger animation again
+                    targetElement.classList.remove('highlight-target');
+                    // Trigger reflow
+                    void targetElement.offsetWidth;
+                    // Add highlight animation class
+                    targetElement.classList.add('highlight-target');
+                }
+            }, 100); // Wait for tab to render
+        }
+
+        function toggleMobileGlossary() {
+            const sidebar = document.getElementById('glossary-sidebar');
+            const overlay = document.getElementById('glossary-overlay');
+            
+            sidebar.classList.toggle('hidden'); // Ensure it can be displayed on small screens
+            
+            // Wait for display:flex to apply before translating
+            setTimeout(() => {
+                if (sidebar.classList.contains('translate-x-full')) {
+                    // Open
+                    sidebar.classList.remove('translate-x-full');
+                    overlay.classList.remove('hidden');
+                } else {
+                    // Close
+                    sidebar.classList.add('translate-x-full');
+                    overlay.classList.add('hidden');
+                    setTimeout(() => {
+                        // Hide after transition to prevent layout interference
+                        if(window.innerWidth < 1024) sidebar.classList.add('hidden');
+                    }, 300);
+                }
+            }, 10);
+        }
+
+        function filterGlossary() {
+            const input = document.getElementById('glossary-search');
+            const filter = input.value.toUpperCase();
+            const list = document.getElementById('glossary-list');
+            const items = list.getElementsByClassName('glossary-item');
+
+            for (let i = 0; i < items.length; i++) {
+                const title = items[i].getElementsByTagName("span")[0];
+                if (title) {
+                    const txtValue = title.textContent || title.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        items[i].style.display = "";
+                    } else {
+                        items[i].style.display = "none";
+                    }
+                }       
+            }
+        }
+
+        function toggleCode(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.previousElementSibling.classList.add('hidden'); 
+            } else {
+                el.classList.add('hidden');
+                el.previousElementSibling.classList.remove('hidden');
+            }
+        }
+
+        function initCharts() {
+            // Data Structures Chart
+            const ctxDataEl = document.getElementById('dataStructuresChart');
+            if(ctxDataEl) {
+                const ctxData = ctxDataEl.getContext('2d');
+                dataChartInstance = new Chart(ctxData, {
+                    type: 'bar',
+                    data: {
+                        labels: ['List', 'Dictionary', 'Tuple', 'Set'],
+                        datasets: [
+                            {
+                                label: 'Lookup Speed (Conceptual)',
+                                data: [3, 10, 4, 9],
+                                backgroundColor: 'rgba(217, 119, 6, 0.7)',
+                                borderColor: 'rgba(217, 119, 6, 1)',
+                                borderWidth: 1,
+                                borderRadius: 4
+                            },
+                            {
+                                label: 'Memory Overhead (Conceptual)',
+                                data: [4, 8, 2, 7],
+                                backgroundColor: 'rgba(168, 162, 158, 0.5)',
+                                borderColor: 'rgba(120, 113, 108, 1)',
+                                borderWidth: 1,
+                                borderRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, display: false } },
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        if(context.dataset.label.includes('Lookup')) return 'Speed Rating: ' + context.raw;
+                                        return 'Overhead Rating: ' + context.raw;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Ecosystem Chart
+            const ctxEcoEl = document.getElementById('ecosystemChart');
+            if(ctxEcoEl) {
+                const ctxEco = ctxEcoEl.getContext('2d');
+                ecosystemChartInstance = new Chart(ctxEco, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Web Dev', 'Data Math', 'Machine Learning', 'Automation', 'Ease of Use'],
+                        datasets: [{
+                            label: 'Pandas Focus',
+                            data: [1, 10, 8, 3, 6],
+                            fill: true,
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                            borderColor: 'rgb(59, 130, 246)',
+                            pointBackgroundColor: 'rgb(59, 130, 246)'
+                        }, {
+                            label: 'FastAPI Focus',
+                            data: [10, 1, 2, 6, 8],
+                            fill: true,
+                            backgroundColor: 'rgba(20, 184, 166, 0.2)',
+                            borderColor: 'rgb(20, 184, 166)',
+                            pointBackgroundColor: 'rgb(20, 184, 166)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: { display: true },
+                                suggestedMin: 0,
+                                suggestedMax: 10,
+                                ticks: { display: false }
+                            }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
